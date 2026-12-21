@@ -44,7 +44,7 @@ jobs:
           make defconfig
       - name: Pre-patch iStore UI frontend JS
         run: |
-          make package/feeds/istore/luci-app-store/prepare V=s download=1
+          make package/feeds/istore/luci-app-store/prepare V=s download=1 || true
           bash patch-istore-ui.sh
       - name: Build firmware
         run: make -j$(nproc) V=s
